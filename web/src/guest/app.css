@@ -1,0 +1,148 @@
+/* Kia, v3: get the app, the scanner, past bills. Copy as is, load after kia.css and guest.css. No new colours. Everything sits inside .col */
+
+/* The app's own look, before any restaurant: goes on .outer together with .g (never with a c-* class) */
+.ap-own{--ac:var(--ink);--on:#fff;--bg:var(--steel);--tx:var(--ink);--tx2:var(--ink2);--card:#fff;--face:'Anek';background:var(--steel)}
+.ap-own .col{background:var(--steel)}
+.ap-ic{display:block;width:var(--i,56px);height:var(--i,56px);border-radius:23%;flex:none}
+
+/* ───────── A. Get the app ───────── */
+.ap-top{padding:16px 24px 0;flex:none}
+.ap-at{font-size:21px;color:var(--ac)}
+.ap-top .lead{text-wrap:pretty}
+/* four cloths, four plates, one app on top of them */
+.ap-quilt{--q:min(300px,70cqw,34cqh);position:relative;width:var(--q);height:var(--q);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--q)*.035)}
+.ap-quilt>i{display:grid;place-items:center;border-radius:calc(var(--q)*.1);background-size:calc(var(--q)*.16) calc(var(--q)*.16);box-shadow:0 0 0 3px #fff,0 calc(var(--q)*.04) calc(var(--q)*.08) -4px rgba(14,46,62,.45);animation:ap-tile .4s var(--e-land) both}
+.ap-quilt>i:nth-child(2){animation-delay:60ms}.ap-quilt>i:nth-child(3){animation-delay:120ms}.ap-quilt>i:nth-child(4){animation-delay:180ms}
+.ap-quilt .pl{--s:calc(var(--q)*.33)!important}
+.ap-quilt>i:nth-child(1) .pl{translate:-9% -9%}.ap-quilt>i:nth-child(2) .pl{translate:9% -9%}.ap-quilt>i:nth-child(3) .pl{translate:-9% 9%}.ap-quilt>i:nth-child(4) .pl{translate:9% 9%}
+.ap-quilt .ap-ic{--i:calc(var(--q)*.36);position:absolute;left:50%;top:50%;margin:calc(var(--i)/-2) 0 0 calc(var(--i)/-2);box-shadow:0 0 0 calc(var(--q)*.026) #fff,0 calc(var(--q)*.05) calc(var(--q)*.12) rgba(14,40,54,.5);animation:land .56s 260ms var(--e-land) both}
+@keyframes ap-tile{from{opacity:0;scale:.8}}
+/* the button area. Every version is equally tall, so a late "Install" can take over without a jump */
+.ap-area{min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+.ap-app{display:flex;align-items:center;gap:14px;margin-bottom:auto;line-height:1.25}
+.ap-app b{display:block;font-size:20px;font-weight:740}.ap-app small{display:block;font-size:16px;color:var(--ink2)}
+.ap-steps{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+.ap-steps li{display:flex;align-items:center;gap:14px;min-height:54px;line-height:1.2}
+.ap-steps b{display:block;font-size:19px;font-weight:720}.ap-steps small{display:block;font-size:15px;color:var(--ink2);margin-top:2px}
+.ap-key{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--steel);color:var(--ink);flex:none}
+.ap-steps .ap-ic{--i:54px}
+.ap-swap{animation:ap-in .2s var(--e-out)}
+@keyframes ap-in{from{opacity:0;transform:translateY(8px)}}
+/* installed: where to look for it */
+.ap-home{--q:min(300px,70cqw,34cqh);width:var(--q);display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--q)*.075)}
+.ap-home i{aspect-ratio:1;border-radius:23%;background:color-mix(in srgb,var(--tx) 13%,transparent)}
+.ap-home .ap-ic{--i:100%;height:auto;aspect-ratio:1;box-shadow:0 0 0 4px #fff,0 10px 22px -4px rgba(14,40,54,.55);animation:land .56s 120ms var(--e-land) both}
+@container (max-height:680px){.ap-top{padding-top:8px}.ap-area{min-height:182px}.ap-steps{gap:6px;margin-bottom:8px}.ap-area .cta{min-height:54px}.ap-area .cta.bare{min-height:46px}}
+@container (max-height:600px){.ap-quilt,.ap-home{--q:26cqh}}
+
+/* ───────── B. The scanner ───────── */
+.col .scr.ap-scan.ap-scan{background:var(--ink);color:#fff}
+.ap-scan{--f:min(72cqw,42cqh,320px);--fy:41cqh;--r:calc(var(--f)*.15);overflow:hidden}
+.ap-cam,.ap-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ap-show .3s both}
+@keyframes ap-show{from{opacity:0}}
+.ap-shade,.ap-frame{position:absolute;left:50%;top:var(--fy);width:var(--f);height:var(--f);margin:calc(var(--f)/-2) 0 0 calc(var(--f)/-2);border-radius:var(--r)}
+.ap-shade{box-shadow:0 0 0 200vmax rgba(19,32,31,.8)}
+.ap-frame{display:block;color:var(--ink);text-align:center;text-decoration:none}
+/* the splash shows the mark, the mark opens into the frame */
+.ap-shade,.ap-frame{animation:ap-open .42s var(--e-out) both}
+@keyframes ap-open{from{transform:scale(.34)}}
+.ap-frame>i{position:absolute;width:24%;height:24%;border:0 solid var(--warm);transition:width .18s var(--e-out),height .18s var(--e-out),border-color .12s}
+.ap-frame>i:nth-of-type(1){left:0;top:0;border-width:6px 0 0 6px;border-radius:var(--r) 0 0 0}
+.ap-frame>i:nth-of-type(2){right:0;top:0;border-width:6px 6px 0 0;border-radius:0 var(--r) 0 0}
+.ap-frame>i:nth-of-type(3){right:0;bottom:0;border-width:0 6px 6px 0;border-radius:0 0 var(--r) 0}
+.ap-frame>i:nth-of-type(4){left:0;bottom:0;border-width:0 0 6px 6px;border-radius:0 0 0 var(--r)}
+[data-s=look] .ap-frame>i{animation:ap-br 1.2s var(--e-move) infinite alternate}
+@keyframes ap-br{to{opacity:.6}}
+[data-s=ask] .ap-frame>i,[data-s=offline] .ap-frame>i{border-color:#C3DFEC}
+[data-s=wrong] .ap-frame{animation:ap-no .32s}
+@keyframes ap-no{20%{transform:translateX(-9px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}}
+/* found: the corners close, and the frame is a table */
+:is([data-s=read],[data-s=found]) .ap-frame>i{width:51%;height:51%;border-color:#7FD6A8}
+.ap-t{position:absolute;inset:0;border-radius:var(--r);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8%;box-shadow:0 calc(var(--f)*.03) calc(var(--f)*.09) -8px rgba(14,46,62,.34),0 1px 3px rgba(14,46,62,.18);animation:ap-table .24s 120ms var(--e-out) both}
+@keyframes ap-table{from{opacity:0;transform:scale(.94)}}
+:is([data-s=refused],[data-s=full]) .ap-frame>i{display:none}
+.ap-t .disp{font-size:min(36px,calc(var(--f)*.128));line-height:1.06;color:var(--ink);text-wrap:balance}
+:is(.c-pizza,.c-bakery,.c-family) .ap-t .disp{color:var(--ac)} /* gold on white can't be read: cafe and fine stay ink */
+.ap-t small{font-size:18px;font-weight:650;color:var(--ink2);line-height:1.2}
+[data-s=found] .ap-frame>i{opacity:0;transition:opacity .2s 160ms}
+[data-s=found] .ap-t :is(.disp,small){animation:land .56s 240ms var(--e-land) both}
+/* the cloth unfolds from under the table: lengthwise, then sideways */
+.ap-cloth{position:absolute;inset:0;animation:ap-lay .56s both}
+.ap-cloth::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - var(--f)/2 - 9px),rgba(14,40,54,.2) calc(50% - var(--f)/2),transparent calc(50% - var(--f)/2 + 1px) calc(50% + var(--f)/2 - 1px),rgba(14,40,54,.2) calc(50% + var(--f)/2),transparent calc(50% + var(--f)/2 + 9px));animation:ap-crease .5s .42s both}
+@keyframes ap-lay{
+  0%{clip-path:inset(calc(var(--fy) - var(--f)/2) calc(50% - var(--f)/2) calc(100% - var(--fy) - var(--f)/2) calc(50% - var(--f)/2) round 40px);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  46%{clip-path:inset(0 calc(50% - var(--f)/2) 0 calc(50% - var(--f)/2) round 0px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  100%{clip-path:inset(0 0 0 0 round 0px)}}
+@keyframes ap-crease{to{opacity:0}}
+/* words */
+.ap-name{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;height:44px;font-size:18px;font-weight:740;line-height:1;transition:opacity .16s}
+.ap-help{position:absolute;left:20px;right:20px;top:calc(var(--fy) + var(--f)/2 + 20px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:17px;line-height:1.28;color:#DCE7E5;text-wrap:balance}
+/* the words lie on whatever the camera sees, often on the code itself: the dark follows the letters, no box */
+.ap-cam:not([hidden])~:is(.ap-help,.ap-name){text-shadow:0 0 2px var(--ink),0 0 7px var(--ink),0 0 18px var(--ink),0 0 30px var(--ink)}.ap-cam~.ap-help .ap-note{text-shadow:none}
+.ap-help b{display:block;font-size:21px;font-weight:720;color:#fff;letter-spacing:-.005em}
+.ap-help .link{color:inherit;margin:0;padding:0 10px}
+.ap-help .ap-note{display:flex;align-items:center;gap:11px;padding:11px 18px;border-radius:16px;background:#fff;color:var(--ink);font-size:17px;font-weight:680;text-align:left;animation:ap-in .2s var(--e-out)}
+.ap-note::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--hot);flex:none}
+/* on the cloth the words take the place's own colours */
+[data-s=full] .ap-help{color:var(--tx2)}[data-s=full] :is(.ap-help b,.ap-name){color:var(--tx)}
+/* camera refused: the table itself is the button */
+label.ap-frame{cursor:pointer}
+label.ap-frame .ap-t{transition:transform .16s var(--e-out)}label.ap-frame:active .ap-t{transform:scale(.98)}
+label.ap-frame:focus-within .ap-t{outline:3px solid #C3DFEC;outline-offset:4px}
+.ap-t b.say2{font-size:min(23px,calc(var(--f)*.083));font-weight:740;line-height:1.14;text-wrap:balance}
+.ap-t .cta{min-height:54px;margin-top:6px}
+/* the bottom: always under a thumb */
+.ap-dock.dock{--mat-dock-tint:rgba(255,255,255,.95);transition:transform .24s cubic-bezier(.4,0,1,1),opacity .24s}
+.ap-dock .cart{text-decoration:none;color:inherit;padding-left:4px}
+.ap-dock .cart:active{background:rgba(19,32,31,.07)}
+.ap-stack{display:flex;flex:none}.ap-stack .pl{--s:46px!important}.ap-stack .pl+.pl{margin-left:-25px}
+.ap-torch[aria-pressed=true]{background:var(--ink);color:#fff}
+[data-s=found] :is(.ap-name,.ap-visit){opacity:0;pointer-events:none}
+[data-s=found] .ap-dock{transform:translateY(130%);opacity:0;pointer-events:none}
+/* a visit that isn't finished yet: the way back to it */
+.ap-visit{position:absolute;left:12px;right:12px;bottom:calc(102px + env(safe-area-inset-bottom));z-index:4;min-height:64px;padding:8px 10px 8px 18px;border-radius:22px;display:flex;align-items:center;gap:12px;color:var(--tx);text-decoration:none;line-height:1.15;background-size:26px 26px;box-shadow:var(--mat-dock-shadow)}
+.ap-visit>span:first-child{flex:1;min-width:0}
+.ap-visit .disp{display:block;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ap-visit small{display:block;font-size:15px;color:var(--tx2);margin-top:3px}
+@container (max-height:680px){.ap-scan{--f:min(68cqw,38cqh);--fy:36cqh}.ap-help{gap:2px;top:calc(var(--fy) + var(--f)/2 + 14px)}}
+
+/* ───────── C. Past bills ───────── */
+.ap-head{padding:18px 20px 12px;flex:none}
+.ap-head h1{font-size:36px;font-weight:780;letter-spacing:-.025em;line-height:1}
+.ap-list{list-style:none;margin:0;padding:2px 14px 20px;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.ap-list li{flex:none}
+/* each visit is that restaurant's cloth, folded once: the darker strip is its hem */
+.ap-fold{position:relative;display:block;width:100%;min-height:132px;padding:16px 150px 22px 18px;border-radius:22px;overflow:hidden;text-align:left;text-decoration:none;box-shadow:0 1px 2px rgba(14,46,62,.16);transition:transform .16s var(--e-out)}
+.ap-fold::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:rgba(14,30,40,.14);box-shadow:0 -1px 0 rgba(255,255,255,.55)}
+:is(.c-cafe,.c-fine).ap-fold::after{background:rgba(0,0,0,.26);box-shadow:0 -1px 0 rgba(255,255,255,.16)}
+.ap-fold:active{transform:scale(.985)}
+.ap-fold .disp{display:block;font-size:23px;line-height:1.08;color:var(--ac);text-wrap:balance}
+.ap-fold small{display:block;font-size:15.5px;line-height:1.25;color:var(--tx2);margin-top:5px}
+.ap-fold b{display:block;font-size:24px;font-weight:780;letter-spacing:-.025em;line-height:1;margin-top:13px;color:var(--tx)}
+.ap-three{position:absolute;right:0;top:0;width:150px;height:124px}
+.ap-three .pl{position:absolute}
+.ap-three .pl:nth-child(1){--s:116px!important;right:-24px;top:4px}
+.ap-three .pl:nth-child(2){--s:58px!important;right:84px;top:6px}
+.ap-three .pl:nth-child(3){--s:52px!important;right:82px;top:67px}
+.ap-where{padding:8px 6px 0;font-size:15.5px;line-height:1.35;color:var(--ink2);text-wrap:pretty}
+.ap-bills .foot{padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+/* removed: the cloth folds shut and the rest moves up */
+.ap-list li.gone{animation:ap-gone .28s var(--e-move) both;overflow:hidden}
+@keyframes ap-gone{from{height:var(--h,132px)}to{height:0;margin-bottom:-10px;opacity:0}}
+.ap-none{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 32px 24px}
+.ap-none b{font-size:25px;font-weight:760;letter-spacing:-.015em;line-height:1.1;margin:26px 0 8px}
+.ap-none p{font-size:17px;line-height:1.35;color:var(--ink2);text-wrap:balance}
+/* under the GST bill */
+.ap-acts{display:grid;gap:8px;margin-top:14px}
+.ap-acts>div{display:flex;gap:8px}
+.ap-acts .cta.red{background:var(--hot);color:#fff}
+.ap-sure{padding:14px 16px 16px;border-radius:20px;background:var(--hot-lo);animation:ap-in .2s var(--e-out)}
+.ap-sure p{font-size:17px;font-weight:680;line-height:1.25;color:#7A1A08;margin-bottom:12px}
+.ap-sure .cta.alt{background:#fff}
+
+/* ───────── D. Paid: the quiet line under "Scan the next code" ───────── */
+.ap-keep{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:4px;font-size:15.5px;color:var(--ink2)}
+.ap-keep .link{margin:0;color:var(--ink)}
+
+/* the table the code turned into stays, and seats appear round it */
+::view-transition-group(ap-table){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.ap-quilt>i,.ap-ic,.ap-swap,.ap-cam,.ap-shade,.ap-frame,.ap-frame>i,.ap-t,.ap-t *,.ap-cloth,.ap-cloth::after,.ap-note,.ap-list li.gone{animation:none!important;transition:none!important}.ap-cloth::after{display:none}}

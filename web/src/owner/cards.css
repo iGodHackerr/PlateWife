@@ -1,0 +1,29 @@
+.tcard{position:relative;height:561px;padding:30px 0 0;display:flex;flex-direction:column;align-items:center;text-align:center;outline:1px dashed #6D7F85;outline-offset:-.5px;overflow:hidden;color:var(--tx);break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tcard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tcard .nm{font-size:30px;color:var(--ac)}.tcard .qw{margin:58px 0 52px}.tcard .qrt{position:absolute;inset:11%}.tcard .qrt svg{width:100%;height:100%;display:block}
+.tcard .tb0{font-size:44px}.tcard p{font-size:18px;font-weight:640;margin-top:9px;line-height:1.35}.tcard p span{font-family:'Anek Deva','Anek',sans-serif;font-weight:520}.tcard small{font-size:14.5px;color:var(--tx2);margin-top:8px}
+.cards{min-height:100%;background:var(--steel);padding:22px 28px 60px}
+.cards-h{display:flex;align-items:center;gap:18px;max-width:794px;margin:0 auto 18px}
+.cards-h div{flex:1;line-height:1.25}.cards-h b{display:block;font-size:20px;font-weight:740}.cards-h span{color:var(--ink2);font-size:16px}
+.cards-w{max-width:794px;margin:0 auto 18px;background:var(--warm-lo);border-radius:16px;padding:12px 18px;font-size:16px}
+.sheet{width:794px;max-width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;background:#fff;box-shadow:0 40px 80px -34px rgba(10,34,44,.5)}
+/* every code on the dashboard */
+.o-title a.btn{text-decoration:none}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.code{display:block;padding:10px 10px 14px;text-align:left;transition:transform .2s var(--e-out),box-shadow .2s}.code:hover{box-shadow:0 14px 30px -18px rgba(10,34,44,.5)}.code:active{transform:scale(.98)}
+.code .qr{display:block;aspect-ratio:1}.code .qr svg,.code-l .qr svg{display:block;width:100%;height:100%}
+.code .ln{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 10px 0;font-size:16px;color:var(--ink2)}.code .ln b{font-size:21px;font-weight:760;color:var(--ink);white-space:nowrap}.code .ln .in{color:var(--ink);font-weight:680}
+.code-l{position:fixed;inset:0;margin:auto;border:0;padding:0;border-radius:32px;width:fit-content;height:fit-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;box-shadow:var(--mat-pop-shadow)}/* blurred, or a camera also reads the codes behind it */.code-l::backdrop{background:rgba(10,20,20,.55);backdrop-filter:blur(12px)}
+.code-l .in{position:relative;padding:30px 56px 34px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.code-l .nm{font-size:30px;color:var(--ac)}.code-l .qr{width:min(520px,calc(100dvh - 300px),calc(100vw - 80px));aspect-ratio:1;margin:20px 0 18px;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(14,46,62,.45)}
+.code-l b{font-size:52px}.code-l p{font-size:19px;font-weight:640;margin-top:8px}
+.code-l .x{position:absolute;right:14px;top:14px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--ink)}
+@media print{
+  .o-shell:has(.codes){display:block;background:#fff}.o-shell:has(.codes) :is(.nav,.o-title .btn,.ln span){display:none}.o-shell:has(.codes) .bd{padding:12mm}.codes{grid-template-columns:repeat(4,1fr);gap:4mm}.code{break-inside:avoid}
+  @page{size:A4;margin:0}
+  html,body,#root{height:auto;background:#fff}
+  .tcard .tt .top{box-shadow:none}/* a Mac prints soft shadows as grey boxes */
+  .cards{padding:0;background:#fff}.cards-h,.cards-w{display:none}
+  .sheet{width:210mm;max-width:none;box-shadow:none;margin:0}
+  .tcard{height:148.4mm}.tcard:nth-child(4n):not(:last-child){break-after:page}
+}

@@ -1,0 +1,1 @@
+var e=`Bundels`,t=`Bundels Restaurant Management`;export{t as n,e as t};

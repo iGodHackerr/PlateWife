@@ -1,0 +1,83 @@
+/* Kia, v2 part 8: /desk, the event desk. Copy as is, load after kia.css. No new colours: --dk-* are names for literals v1 and v2 already use. */
+.dk{--dk-back:480px;--dk-t:min(calc(100vh - 208px),calc(100vw - var(--dk-back) - 200px));
+  --dk-floor:#15201F;--dk-floor2:#263534;--dk-on:#F2F7F6;--dk-on2:#B9CBC8;--dk-ok:#7FD6A8;
+  position:fixed;inset:0;display:grid;grid-template-columns:1fr var(--dk-back);line-height:1.3;overflow:hidden}
+
+/* front of house: the poster */
+.dk-front{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(20px,3.4vh,32px) 0 clamp(18px,3vh,28px);min-width:0}
+.dk-front h1{font-size:clamp(44px,7.1vh,64px);line-height:1;white-space:nowrap;padding-top:.06em}
+.dk-table{position:relative;width:var(--dk-t);height:var(--dk-t);flex:none}
+.dk-table .top{position:absolute;inset:0;border-radius:11%;background:#fff;box-shadow:0 calc(var(--dk-t)*.03) calc(var(--dk-t)*.09) -8px rgba(14,46,62,.34),0 1px 3px rgba(14,46,62,.18)}
+.dk-qr{position:absolute;inset:0;transition:opacity .24s}.dk-qr svg{width:100%;height:100%;display:block;border-radius:11%}
+.dk-table .seat{--ss:clamp(46px,6.4vh,58px);margin:0;animation:dk-sit .4s var(--e-land) both}
+.dk-table .seat.you{color:var(--ink);background:#fff;border:3px dashed var(--ink3);font-size:calc(var(--ss)*.31);animation:none}
+@keyframes dk-sit{from{opacity:0;scale:.4}}
+.dk-ad{display:flex;align-items:baseline;gap:12px;font-size:24px;line-height:1.2;color:var(--tx2);white-space:nowrap}
+.dk-ad b{font-size:var(--ad,36px);font-weight:760;letter-spacing:-.02em;color:var(--tx)}
+.dk[data-len=mid] .dk-ad{--ad:28px;font-size:20px}
+.dk[data-len=long] .dk-ad{--ad:22px;font-size:18px}
+/* one code at a time: the judges' code steps back while the waiter's is out, or when it would lead nowhere */
+.dk[data-code=waiter] .dk-qr{opacity:.05}
+.dk[data-net=dropped] .dk-qr{opacity:.05}
+.dk-say{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:12%;font-size:clamp(28px,4.4vh,40px);font-weight:740;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+a.dk-say{color:inherit;text-decoration:none;justify-items:center;gap:.8em}.dk-say .btn{letter-spacing:0;line-height:1.2}
+/* while the address is on its way: the three corners every code has, breathing */
+.dk-wait{position:absolute;inset:11%;animation:dk-br 1.4s ease-in-out infinite alternate}
+.dk-wait i{position:absolute;width:24%;height:24%;border:calc(var(--dk-t)*.027) solid var(--steel2)}
+.dk-wait i::after{content:"";position:absolute;inset:20%;background:var(--steel2)}
+.dk-wait i:nth-child(1){left:0;top:0}.dk-wait i:nth-child(2){right:0;top:0}.dk-wait i:nth-child(3){left:0;bottom:0}
+@keyframes dk-br{from{opacity:.55}}
+
+/* back of house: only he needs this side, so it stays dark and quiet */
+.dk-back{position:relative;z-index:2;background:var(--dk-floor);color:var(--dk-on);padding:clamp(18px,3vh,28px) 26px;display:flex;flex-direction:column;min-width:0}
+.dk-name{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:740;line-height:1}
+.dk-line{display:flex;gap:12px;margin-top:clamp(14px,2.6vh,26px);min-height:clamp(84px,12vh,108px);font-size:clamp(22px,2.9vh,26px);line-height:1.2;font-weight:560;color:var(--dk-on2);text-wrap:pretty}
+.dk-line b{font-weight:760;color:var(--dk-on)}
+.dk-dot{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid var(--dk-on2);display:inline-block}
+.dk-line .dk-dot{margin-top:.42em}
+.dk-dot.ok{background:var(--dk-ok);border-color:var(--dk-ok)}
+.dk-dot.wait{background:var(--warm);border-color:var(--warm);animation:dk-br .9s ease-in-out infinite alternate}
+.dk-dot.bad{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 2px var(--dk-on)}
+.dk-doors{grid-template-columns:minmax(0,1fr);list-style:none;padding:0;margin:0;flex:1;display:grid;grid-auto-rows:1fr;min-height:0}
+.dk-door{position:relative;display:flex;align-items:center;gap:10px;min-width:0;border-top:1px solid var(--dk-floor2)}
+.dk-door .tx{flex:1;margin-left:4px;min-width:0;line-height:1.2}
+.dk-door .tx b{display:block;font-size:19px;font-weight:720;white-space:nowrap}
+.dk-st{display:flex;align-items:center;gap:7px;font-size:16px;color:var(--dk-on2);margin-top:4px;white-space:nowrap}
+.dk-st .dk-dot{width:10px;height:10px}
+.dk .dk-b{min-height:46px;padding:0 13px;border-radius:13px;font-size:16px;background:rgba(255,255,255,.12);color:var(--dk-on);text-decoration:none;gap:7px}
+.dk .dk-b.cp{width:104px;padding:0}
+.dk .dk-b.done{background:var(--leaf);color:#fff}
+.dk .dk-b[aria-expanded=true]{background:var(--dk-on);color:var(--ink)}
+.dk .dk-b[aria-disabled=true]{background:rgba(255,255,255,.06);color:var(--dk-on2)}
+.dk-back :is(button,a):focus-visible{outline-color:var(--dk-on)}
+/* what is on that screen, in miniature. Dashed and empty until the device is really there */
+.dk-m{position:relative;width:60px;height:40px;border-radius:7px;flex:none;overflow:hidden;background:#F1F5F6}
+.dk-m.ph{width:26px;height:46px;margin:0 17px;background:var(--cloth-hi)}
+.dk-m.kit{background:#0E1716;box-shadow:inset 0 0 0 1px #4A5B59}
+.dk-m.wall{background:linear-gradient(#fff 9px,transparent 9px),linear-gradient(90deg,var(--cloth) 48%,#0E1716 48%);box-shadow:inset 0 0 0 1px #4A5B59}
+.dk-m i{position:absolute;display:block}
+.dk-m.own i{border-radius:50%;background:var(--rim)}
+.dk-m.own i:nth-child(1){width:9px;height:9px;left:8px;bottom:8px}.dk-m.own i:nth-child(2){width:14px;height:14px;left:20px;bottom:11px}.dk-m.own i:nth-child(3){width:20px;height:20px;left:36px;bottom:14px}
+.dk-m.kit i{width:14px;height:18px;border-radius:3px;background:#fff;top:6px}
+.dk-m.kit i:nth-child(1){left:6px;background:var(--warm)}.dk-m.kit i:nth-child(2){left:23px}.dk-m.kit i:nth-child(3){left:40px}
+.dk-m.kit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:#5B4022;border-top:2px solid #FFD98C}
+.dk-m.ph i{width:8px;height:8px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px var(--cloth-lo)}
+.dk-m.ph i:nth-child(1){left:4px;top:8px}.dk-m.ph i:nth-child(2){right:4px;top:18px;background:var(--warm)}.dk-m.ph i:nth-child(3){left:4px;top:29px}
+.dk-m.wall i{width:14px;height:14px;left:7px;top:17px;border-radius:3px;background:#fff}
+.dk-m.no{background:none;box-shadow:none;border:2px dashed #7F9794}.dk-m.no>i,.dk-m.no::after{display:none}
+.dk-foot{position:relative;margin-top:clamp(10px,1.8vh,18px)}
+.dk-foot>.btn{width:100%}
+/* the two popups open at their own button */
+.dk .pop{color:var(--ink);animation:dk-pop .2s var(--e-out) both}
+@keyframes dk-pop{from{opacity:0;scale:.96}}
+.dk-code{right:calc(100% + 40px);bottom:-46px;width:300px;transform-origin:100% 80%;text-align:center;font-size:16px;line-height:1.3}
+.dk-code::before{left:auto;right:-8px;top:auto;bottom:80px}
+.dk-code svg{width:260px;height:260px;display:block}
+.dk-code b{display:block;font-size:19px;font-weight:740;margin:6px 0 3px}.dk-code span{color:var(--ink2)}
+.dk-ask{left:0;right:0;bottom:calc(100% + 16px);transform-origin:50% 100%}
+.dk-ask::before{left:50%;margin-left:-11px;top:auto;bottom:-8px}
+.dk-ask p{font-size:21px;font-weight:720;line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+.dk-ask div{display:flex;gap:10px}.dk-ask .btn{flex:1}
+@media (prefers-reduced-motion:reduce){.dk *{animation:none!important;transition:none!important}}
+/* the browser refused to copy: the link, selected, over the name */
+.dk-link{position:absolute;left:0;right:118px;height:46px;border-radius:13px;border:2px solid var(--dk-on);background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:0 12px;z-index:1}

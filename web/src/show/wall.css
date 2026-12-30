@@ -1,0 +1,98 @@
+/* Kia's design v2, part 1 (/live), copied from design/v2/src/v2.css. Product glue is at the end. */
+:root{
+  --dur-tap:160ms; --dur-cap:240ms; --dur-land:560ms; --dur-carry:900ms; --dur-gap:90ms; --dur-count:700ms; --dur-belt:520ms;
+  /* names for literals v1 already uses on dark screens */
+  --floor:#15201F; --floor2:#1E2C2B; --floor3:#263534; --onf:#F2F7F6; --onf2:#B9CBC8; --quiet:#5D7A86;
+}
+/* ───────── 1. /live ───────── */
+.wl{display:block;background:var(--floor);color:var(--ink)}
+.wl>section{position:absolute;overflow:hidden}
+.wl-cap{left:0;top:0;width:1920px;height:148px;background:var(--paper);display:flex;align-items:center;padding:0 48px;gap:40px;z-index:3}
+.wl-cap h1{flex:1;font-size:76px;font-weight:780;letter-spacing:-.035em;line-height:1;white-space:nowrap;padding-top:9px}
+.wl-cap .fact{text-align:right;font-size:28px;font-weight:520;color:var(--ink2);line-height:1.05;white-space:nowrap}
+.wl-cap .fact b{display:block;font-size:58px;font-weight:780;letter-spacing:-.03em;color:var(--ink);line-height:.98;padding-top:6px}
+.wl-cap .in-c{animation:capin var(--dur-cap) var(--e-out) both}
+@keyframes capin{from{opacity:0;transform:translateY(14px)}}
+.wl-g{left:0;top:148px;width:900px;height:932px;background-size:76px 76px!important}
+.wl-g .say{position:absolute;left:48px;top:44px;font-size:56px;line-height:1;letter-spacing:-.01em;width:440px}
+.wl-g .qt{position:absolute;left:76px;top:236px}
+.wl-g .qt .q{position:absolute;inset:18px}.wl-g .qt svg{width:100%;height:100%;display:block}
+.wl-g .ty{position:absolute;left:48px;width:440px;top:700px;font-size:28px;line-height:1.2;color:var(--tx2);text-align:center}
+.wl-g .ty b{display:block;font-size:42px;font-weight:760;letter-spacing:-.02em;color:var(--tx);line-height:1.15}
+.wl-g .ph{position:absolute;left:530px;top:84px}
+.wl-k{left:900px;top:148px;width:1020px;height:500px;background:var(--floor);color:var(--onf)}
+.wl-h{position:absolute;font-size:34px;font-weight:760;line-height:1;letter-spacing:-.01em}
+.wl-k .rl{position:absolute;left:30px;right:30px;top:72px;display:flex;gap:14px;align-items:flex-start}
+.wtk{flex:1 1 0;min-width:0;background:var(--tb,#fff);color:var(--ink);border-radius:24px;padding:14px}
+.wtk.w{--tb:var(--warm)}.wtk.h{--tb:var(--hot);color:#fff}
+.wtk .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.wtk .tn{display:grid;place-items:center;min-width:58px;height:58px;border-radius:15px;background:var(--ink);color:#fff;font-weight:800;font-size:38px;font-stretch:85%;line-height:1;padding-top:4px}
+.wtk.h .tn{background:#fff;color:var(--hot)}
+.wtk .mn{font-size:50px;font-weight:800;font-stretch:80%;letter-spacing:-.02em;line-height:1;padding-top:6px}
+.wtk .ps{display:flex;flex-wrap:wrap;gap:8px}
+.wtk .p{position:relative;display:block}
+.wtk .p>b{position:absolute;right:-5px;bottom:-5px;min-width:32px;height:32px;border-radius:10px;background:var(--ink);color:#fff;font-size:22px;font-weight:780;line-height:34px;text-align:center;box-shadow:0 0 0 3px var(--tb,#fff)}
+.wtk.me{flex:0 0 292px}.wtk.me .ps{gap:12px 14px}
+.wtk.me .p::before{content:"";position:absolute;inset:1px;border-radius:50%;border:3px dashed var(--line)}
+.wl-p{position:absolute;left:0;right:0;bottom:0;height:142px;background:linear-gradient(#5B4022,#2B2A22 78%);box-shadow:inset 0 4px 0 #FFD98C,inset 0 30px 60px -20px rgba(255,190,80,.55);display:flex;align-items:center;gap:20px;padding:0 30px}
+.wl-p .lb{font-size:34px;font-weight:760;width:190px;line-height:1}
+.wl-p .lb small{display:block;font-size:28px;font-weight:520;color:#F1DDBB;margin-top:6px}
+.wl-r{left:900px;top:648px;width:600px;height:432px;background:var(--cloth-hi)}
+.wl-r .cam{position:absolute;left:24px;top:64px;width:806px;height:530px;transform:scale(.685);transform-origin:0 0}
+.wl-r .stt{display:none}
+.wl-r .tb .lb{font-size:44px}
+.wl-r .tb .lb.cor{font-size:41px;min-width:58px;height:56px;border-radius:17px;left:-22px;top:-22px;padding-top:11px}
+/* the followed table: its number takes the state colour, the caption says the words */
+.wl[data-st=ready] .wl-r .tb:nth-child(7) .lb.cor{background:var(--leaf)}
+.wl-o{left:1500px;top:648px;width:420px;height:432px;background:#F1F5F6}
+.wl-o .amt{position:absolute;left:28px;top:62px;font-size:92px;font-weight:780;letter-spacing:-.045em;line-height:1}
+.wl-o .ch{position:absolute;left:28px;right:28px;top:168px;height:236px;border-radius:24px;background:var(--cloth);padding:14px 14px 0}
+.wl-o svg{width:100%;height:auto;display:block;overflow:visible}.wl-o svg text{display:none}
+.wl-o .ax{position:absolute;left:18px;right:18px;bottom:8px;display:flex;justify-content:space-between;font-size:28px;font-weight:600;color:var(--ink2);line-height:1.1}
+.wl-off{position:absolute;left:0;right:0;top:0;bottom:142px;background:rgba(21,32,31,.86);display:flex;flex-direction:column;justify-content:center;padding:0 48px;gap:10px;font-size:34px;line-height:1.15;color:var(--onf2)}
+.wl-off b{font-size:58px;font-weight:780;letter-spacing:-.03em;color:var(--warm);line-height:1}
+.pull{position:absolute;inset:0 -60px 0 0;z-index:0;animation:pullc 460ms cubic-bezier(.6,0,.9,.5) both;box-shadow:18px 0 30px -10px rgba(8,26,34,.5)}
+.wl-g .pull.c-pizza{background-size:76px 76px}
+@keyframes pullc{to{transform:translateX(-108%) skewX(-7deg)}}
+.wob{animation:wob 620ms var(--e-out) 120ms both}
+@keyframes wob{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-1.4deg)}50%{transform:translateX(4px) rotate(.8deg)}75%{transform:translateX(-2px) rotate(-.3deg)}}
+.fly{position:absolute;inset:0;z-index:20;pointer-events:none}
+.fly>*{position:absolute;left:0;top:0;will-change:transform}
+.fly .sh{border-radius:50%;background:radial-gradient(closest-side,rgba(8,26,34,.5) 55%,transparent)}
+.gone{visibility:hidden}
+.settle{animation:settle 220ms var(--e-out)}
+@keyframes settle{from{transform:scale(1.1)}}
+
+
+/* ───────── glue ───────── */
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--floor)}
+.stage>.fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.wl{position:absolute;inset:0;line-height:1.35}
+.wl-r .cam .tb{transition:none}
+.wl .seat.hi{margin:0}.wl-g .qt .seat{animation:seatin .4s var(--e-land) both}
+@keyframes seatin{from{opacity:0;scale:.4}}
+.wl-g .qt .q>svg{width:100%;height:100%}
+.wl-cap .prac{font-size:28px;padding:8px 16px 6px;border-radius:14px;margin-left:-12px}
+.wl-p .grp{display:flex;align-items:center;gap:12px}.wl-p .grp b{display:grid;place-items:center;min-width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.16);font-size:32px;font-weight:800;font-stretch:85%;padding-top:4px;line-height:1}
+.wl-h small{font-size:28px;font-weight:520;color:var(--onf2);margin-left:14px}
+.wtk .pp{display:block;position:relative}.wl-p .lb{flex:none}.wl-p{overflow:hidden}.wl-r .tb.mine .lb.cor{background:var(--leaf)}
+.wtk.me .pl.cook img{filter:saturate(.45) brightness(.97)}
+/* presenter bar: there when the mouse moves, gone when it rests */
+.pbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--mat-dock-tint);backdrop-filter:blur(18px) saturate(170%);border-radius:22px;padding:8px;box-shadow:var(--mat-dock-shadow);z-index:60;transition:opacity .24s,translate .24s var(--e-out)}
+.pbar.hide:not(:focus-within){opacity:0;translate:0 30px;pointer-events:none}
+.pbar .btn{min-height:46px;font-size:16px;padding:0 16px;text-decoration:none}.pbar .btn[aria-pressed=true]{background:var(--warm);color:var(--ink)}
+.lgate{position:fixed;inset:0;display:grid;place-items:center;background:var(--cloth);text-align:center;padding:24px}.lgate b{display:block;font-size:30px;font-weight:770;letter-spacing:-.02em;margin:22px 0 8px}.lgate p{color:var(--ink2);font-size:18px;max-width:44ch;margin:0 auto 20px}
+/* the four real screens */
+.scrs{position:absolute;inset:0;background:var(--cloth)}
+.scrs .cap2{position:absolute;left:48px;right:48px;top:30px;height:90px;display:flex;align-items:center;gap:40px}
+.scrs .cap2 h1{flex:1;font-size:56px;font-weight:780;letter-spacing:-.035em;line-height:1}.scrs .cap2 span{font-size:28px;color:#24383D;text-align:right}.scrs .cap2 span b{display:block;font-size:44px;font-weight:780;color:var(--ink);line-height:1;letter-spacing:-.03em}
+.scrs figure{position:absolute;margin:0}
+.scrs figcaption{position:absolute;left:4px;bottom:calc(100% + 12px);font-size:28px;font-weight:740;line-height:1;white-space:nowrap}
+.scrs .frm{position:relative;width:calc(var(--fw)*var(--k)*1px);height:calc(var(--fh)*var(--k)*1px)}
+.scrs .frm iframe{position:absolute;left:0;top:0;width:calc(var(--fw)*1px);height:calc(var(--fh)*1px);border:0;transform:scale(var(--k));transform-origin:0 0;border-radius:20px;background:#F1F5F6}
+.scrs .frm::after{content:"";position:absolute;inset:-11px;border-radius:26px;border:11px solid #17211F;pointer-events:none;box-shadow:0 40px 80px -34px rgba(10,34,44,.6);transition:border-color .3s}
+.scrs .act .frm::after,.scrs .act .ph-f::after{border-color:var(--leaf)}
+.scrs .trace{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:4}
+.scrs .trace path{fill:none;stroke:var(--leaf);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trace .9s var(--e-move) forwards,fadeout .5s 2.6s forwards}
+.scrs .trace circle{fill:#fff;stroke:var(--leaf);stroke-width:5;animation:fadeout .5s 2.6s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}@keyframes fadeout{to{opacity:0}}

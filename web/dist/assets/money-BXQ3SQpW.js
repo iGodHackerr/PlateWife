@@ -1,0 +1,1 @@
+function e(e,t=e%100!=0){let n=t?2:0;return`₹`+(e/100).toLocaleString(`en-IN`,{minimumFractionDigits:n,maximumFractionDigits:n})}export{e as t};

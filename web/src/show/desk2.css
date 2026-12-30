@@ -1,0 +1,71 @@
+/* Kia, v3: the event desk for two places, and /poster/<place>. Copy as is, load AFTER desk.css (it keeps the table, the code, the seats, the dots and the popups from there). No new colours. */
+
+/* ───────── The poster, on the desk and alone ───────── */
+.dk-2{--dk-t:min(calc(100vh - 236px),calc(100vw - var(--dk-back) - 200px))}
+.dk-2 .dk-front{overflow:hidden;background-attachment:fixed}
+.dk-2 .dk-front>*{z-index:1}
+.dk-2 .dk-word{display:contents}
+.dk-2 .dk-who{order:0;position:relative;z-index:1;font-size:clamp(22px,3.2vh,28px);line-height:1;color:var(--ac)}
+.dk-2 .dk-front h1{order:1;position:relative;z-index:1}
+.dk-2 .dk-table{order:2}
+.dk-2 .dk-ad{order:3;position:relative;z-index:1}
+.dk-2 .dk-how{display:none}
+.dk-front.c-cafe h1{font-size:clamp(50px,8vh,72px)}
+/* an address over 28 characters gets its own line, as big as fits. --n = its number of characters, set on .dk */
+.dk-2[data-len=xl]{--ad:clamp(15px,calc((100vw - var(--dk-back) - 56px)/var(--n)/.5),30px)}
+.dk-2[data-len=xl] .dk-ad{flex-direction:column;align-items:center;gap:3px;font-size:17px;line-height:1.1}
+/* switching: the old cloth is pulled out from under the table. The table stays, only its code changes */
+.dk-front>.dk-old{position:absolute;inset:0;z-index:0;animation:dk-pull .46s cubic-bezier(.5,0,.85,.45) both;pointer-events:none}
+@keyframes dk-pull{to{transform:translateX(-108%) skewX(-7deg)}}
+@media (prefers-reduced-motion:reduce){.dk-front>.dk-old{display:none}}
+.dk-table.dk-wob{animation:dk-wob .62s .12s var(--e-out)}
+@keyframes dk-wob{18%{transform:rotate(-.9deg) translateX(-5px)}45%{transform:rotate(.55deg) translateX(3px)}72%{transform:rotate(-.25deg)}}
+.dk-new{animation:dk-new .24s .3s both}
+@keyframes dk-new{from{opacity:0}}
+
+/* ───────── His side: two places, three doors each ───────── */
+.dk-2 .dk-back{padding:clamp(14px,2.4vh,26px) 26px}
+.dk-2 .dk-line{margin-top:clamp(8px,1.5vh,16px);min-height:44px;font-size:18px;line-height:1.22;gap:10px}
+.dk-2 .dk-places{flex:1;min-height:0;display:grid;grid-auto-rows:1fr;gap:clamp(10px,2vh,22px);margin-top:clamp(6px,1.4vh,16px)}
+.dk-2 .dk-place{display:flex;flex-direction:column;min-height:0}
+/* the place's name on its own cloth. The one on show runs into the poster: same cloth, no gap */
+.dk-tab{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:clamp(60px,8.6vh,76px);padding:6px 10px 6px 16px;border-radius:18px;text-align:left;line-height:1.15;flex:none;background-attachment:fixed}
+.dk-tab .tx{flex:1;min-width:0}
+.dk-tab .disp{display:block;font-size:clamp(21px,3vh,25px);line-height:1.05;color:var(--ac);white-space:nowrap}
+.dk-tab small{display:block;font-size:16px;font-weight:620;color:var(--tx);margin-top:4px;white-space:nowrap}
+.dk-chip{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;font-size:16px;font-weight:720;background:var(--ink);color:#fff;transition:background .16s,color .16s}
+.c-cafe .dk-chip{background:rgba(255,255,255,.16)}
+.dk-tab:hover .dk-chip{filter:brightness(1.15)}
+.dk-tab[aria-pressed=true]{width:calc(100% + 26px);margin-left:-26px;padding-left:42px;border-radius:0 18px 18px 0;cursor:default}
+.dk-tab[aria-pressed=true] .dk-chip{background:#fff;color:var(--ink);filter:none}
+.dk-tab[aria-pressed=true] .dk-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--leaf)}
+.dk .dk-tab:focus-visible{outline:3px solid var(--dk-on);outline-offset:3px}
+.dk-2 .dk-door{gap:9px;min-height:52px}
+.dk-2 .dk-door:first-child{border-top:0}
+.dk-2 .dk-door .tx{margin-left:6px}
+.dk-2 .dk-door .tx b{font-size:18px;line-height:1.15}
+.dk-2 .dk-st{font-size:16px;line-height:1.15;margin-top:2px}
+.dk-2 .dk-b{min-height:44px}
+.dk-2 .dk-m{scale:.86;margin:0 -4px}.dk-2 .dk-m.ph{margin:0 13px}
+.dk-2 .dk-foot{display:flex;gap:10px;margin-top:clamp(8px,1.5vh,16px)}
+.dk-2 .dk-foot>.btn{flex:1;width:auto}
+.dk-2 .dk-foot>a.btn{gap:9px}
+/* the waiter's code: the top place opens downwards, so it never leaves the screen */
+.dk-2 .dk-code{bottom:auto;top:-190px}.dk-2 .dk-code::before{bottom:auto;top:202px}
+.dk-2 .dk-place:last-child .dk-code{top:auto;bottom:-46px}.dk-2 .dk-place:last-child .dk-code::before{top:auto;bottom:62px}
+
+/* ───────── F. /poster/<place>: the same poster, full screen, words left and a bigger code right ───────── */
+.dk-solo{--dk-t:min(calc(100vh - 132px),46vw);--dk-back:0px;grid-template-columns:1fr}
+.dk-solo .dk-front{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 calc(46px + 4.6vh + 2.4vw);padding:0 calc(46px + 4.6vh + 2.4vw) 0 clamp(40px,5vw,96px)}
+.dk-solo .dk-word{display:block;position:relative}
+.dk-solo .dk-who{display:block;font-size:clamp(26px,2.5vw,44px);margin-bottom:.5em}
+.dk-solo .dk-front h1{font-size:clamp(54px,5.7vw,120px);line-height:1;white-space:normal;text-wrap:balance}
+.dk-solo .dk-front.c-cafe h1{font-size:clamp(64px,7.4vw,150px);line-height:.98}
+.dk-solo .dk-how{display:block;font-size:clamp(22px,2vw,36px);line-height:1.25;color:var(--tx);font-weight:560;margin:.9em 0 0;text-wrap:balance}
+.dk-solo .dk-ad{display:block;white-space:normal;font-size:clamp(17px,1.4vw,24px);margin-top:1.6em}
+.dk-solo .dk-ad b{display:block;font-size:clamp(20px,1.75vw,34px);overflow-wrap:anywhere;line-height:1.15;margin-top:4px}
+.dk-exit{position:absolute!important;left:12px;top:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--tx2);z-index:3!important}
+.dk-exit:hover{background:var(--card);color:var(--tx)}
+/* a tall screen (a tablet on a stand): words above, code below */
+@media (max-aspect-ratio:1/1){.dk-solo{--dk-t:min(calc(100vw - 180px),54vh)}.dk-solo .dk-front{grid-template-columns:1fr;justify-items:center;align-content:space-evenly;text-align:center;padding:64px 40px 40px}.dk-solo .dk-front h1{font-size:clamp(44px,8.4vw,96px)!important}.dk-solo .dk-front.c-cafe h1{font-size:clamp(52px,11vw,124px)!important}
+  .dk-solo .dk-who{font-size:clamp(28px,4.6vw,54px)}.dk-solo .dk-how{font-size:clamp(22px,3.5vw,42px)}.dk-solo .dk-ad{font-size:clamp(17px,2.4vw,28px);margin-top:1.2em}.dk-solo .dk-ad b{font-size:clamp(20px,3.3vw,40px)}}

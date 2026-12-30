@@ -1,0 +1,6 @@
+.ph-f{--k:1;position:relative;width:calc(390px*var(--k));height:calc(844px*var(--k));flex:none}
+.ph-i{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--k));transform-origin:0 0;overflow:hidden;border-radius:46px;background:#E9F4F9}
+.ph-i iframe{width:100%;height:100%;border:0;display:block}
+.ph-f::after{content:"";position:absolute;inset:calc(-9px*var(--k));border-radius:calc(55px*var(--k));border:calc(9px*var(--k)) solid #17211F;pointer-events:none;box-shadow:0 30px 60px -26px rgba(10,34,44,.55)}
+.ph-w{position:absolute;inset:0;display:grid;place-items:center}
+.ph-w i{width:40px;height:40px;border-radius:11px;border:6px solid var(--ink);opacity:.35;animation:boot 1.1s var(--e-move) infinite alternate}

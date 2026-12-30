@@ -1,0 +1,42 @@
+/* Kia's design v2, parts 3 and 6 (setup, owner), copied from design/v2/src/v2.css. */
+:root{
+  --dur-tap:160ms; --dur-cap:240ms; --dur-land:560ms; --dur-carry:900ms; --dur-gap:90ms; --dur-count:700ms; --dur-belt:520ms;
+  /* names for literals v1 already uses on dark screens */
+  --floor:#15201F; --floor2:#1E2C2B; --floor3:#263534; --onf:#F2F7F6; --onf2:#B9CBC8; --quiet:#5D7A86;
+}
+/* ───────── 3. Setup from a photo ───────── */
+.paper{position:relative;background:#FFFDF8;color:#2A2320;padding:30px 30px 26px;box-shadow:0 16px 34px -14px rgba(14,46,62,.45),0 1px 3px rgba(14,46,62,.25);font-size:16.5px;line-height:1.3}
+.paper h5{font:400 31px/1 'Young',serif;text-align:center;margin:0 0 4px;letter-spacing:.01em}
+.paper .sm{text-align:center;font-size:14.5px;color:#6A5F58;margin-bottom:8px}
+.paper h6{font:400 21px/1 'Young',serif;margin:20px 0 5px;color:#8E2A17}
+.pln{display:flex;align-items:baseline;gap:8px;width:calc(100% + 20px);margin:0 -10px;padding:8px 10px 6px;min-height:39px;border-radius:8px;position:relative;line-height:1.3}
+.pln span:first-child{white-space:nowrap}.pln u{flex:1;border-bottom:2px dotted #C9BFB6;text-decoration:none;transform:translateY(-3px)}
+.pln.q{box-shadow:0 0 0 3px var(--warm);background:#FFF4D8}
+.pln.read{animation:readln .5s var(--e-out) both;animation-delay:var(--dl)}
+@keyframes readln{0%{background:transparent}40%{background:#D7EAF3}100%{background:transparent}}
+.smg{position:relative}.smg::after{content:"";position:absolute;left:-7px;right:-6px;top:-4px;bottom:-1px;border-radius:50%;background:radial-gradient(closest-side,rgba(104,64,34,.97) 45%,rgba(150,104,66,.6) 72%,transparent)}
+.crop{overflow:hidden;border-radius:14px;background:#FFFDF8;color:#2A2320;box-shadow:inset 0 0 0 1.5px #E5DCCB;padding:13px 18px 8px;font-size:29px;line-height:1.3;display:flex;gap:14px;align-items:baseline}
+.chk{background:#fff;border-radius:22px;padding:18px 20px;margin-bottom:10px}
+.chk.sm{display:flex;align-items:center;gap:13px;min-height:56px;padding:6px 20px;width:100%;font-size:16.5px}
+.dotq{width:14px;height:14px;border-radius:50%;background:var(--warm);flex:none}.dotq.ok{background:var(--leaf)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 18px}
+.dgrid .d{display:flex;align-items:center;gap:12px;min-height:80px;line-height:1.25;font-size:16.5px;min-width:0}
+.dgrid .d b{display:block;font-weight:680}
+.dgrid .pl.ask::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3.5px solid var(--warm)}
+.vf{background:#0B1211;color:#fff}
+.vf .cor{position:absolute;width:42px;height:42px;border:5px solid var(--warm);border-radius:12px 0 0 0;border-right:0;border-bottom:0}
+.vf.lock .cor{border-color:#7FD6A8}
+.shut{width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #0B1211,0 0 0 9px #fff}
+.qrt{position:absolute;inset:11%}.qr100 svg,.qrt svg{width:100%;height:100%;display:block}
+
+/* ───────── 6. Owner ───────── */
+.sk{display:grid;grid-template-columns:140px 1fr 176px;align-items:center;gap:16px;min-height:75px;border-bottom:1px solid var(--line);width:100%}
+.sk:last-child{border:0}
+.sk .dots2{display:flex;flex-wrap:wrap;gap:4px}
+.sk .dots2 i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--rim)}.sk .dots2 i:nth-child(20n+10){margin-right:8px}
+.sk.low .dots2 i{background:var(--warm);box-shadow:none;width:28px;height:28px}
+.sk small{display:block;font-size:15.5px;color:var(--ink2);line-height:1.2}
+.sw{width:58px;height:34px;border-radius:17px;background:#7F9195;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s var(--e-out)}
+.sw[aria-checked=true]{background:var(--ink)}.sw[aria-checked=true]::after{transform:translateX(24px)}
+.pl.rim{background:radial-gradient(circle closest-side,#fff 0 60%,#E3EAEE 62%,#fff 65% 88%,var(--rim) 90% 96%,#fff 97.5%)}
